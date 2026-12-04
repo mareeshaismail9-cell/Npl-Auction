@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Nakka Premier League cricket player draft application with team squad posters">
+  <style>
+:root{color-scheme:dark;--bg:#000000;--panel:rgba(15,15,15,0.9);--panel-glow:rgba(251,191,36,0.3);--line:rgba(251,191,36,0.15);--gold:#fbbf24;--gold-glow:rgba(251,191,36,0.6);--gold-light:#fef08a;--text:#ffffff;--muted:#a3a3a3;--accent:#f59e0b;--accent-glow:rgba(245,158,11,0.6);--success:#10b981;--danger:#ef4444;--radius:20px;--shadow:0 25px 60px rgba(0,0,0,0.95),0 0 40px rgba(251,191,36,0.15);--transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -20%,#261c00 0,#0a0a0a 50%,var(--bg) 90%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;overflow-x:hidden}
+
+/* Royal Gold Ambient Background */
+.bg-mesh{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;overflow:hidden;opacity:0.5}
+.mesh-orb{position:absolute;border-radius:50%;filter:blur(110px);animation:floatOrb 12s infinite alternate ease-in-out}
+.mesh-orb:nth-child(1){width:450px;height:450px;background:rgba(251,191,36,0.18);top:-100px;left:-100px}
+.mesh-orb:nth-child(2){width:400px;height:400px;background:rgba(217,119,6,0.15);bottom:-100px;right:-100px;animation-delay:-6s}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(50px,70px) scale(1.2)}}
+
+.app-shell{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px 14px 44px}
+@media(min-width:768px){.app-shell{max-width:720px;padding:24px 20px 60px}}
+
+/* Brand Header */
+.brand-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;background:linear-gradient(135deg,rgba(251,191,36,0.08),rgba(0,0,0,0.8));border:1px solid rgba(251,191,36,0.3);padding:14px 18px;border-radius:var(--radius);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,0.6);transition:var(--transition);transform:perspective(1000px) translateZ(0)}
+.brand-header:hover{transform:perspective(1000px) translateY(-3px) translateZ(10px);border-color:var(--gold)}
+.brand-mark{width:50px;height:50px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#d97706);border-radius:15px;color:#000000;font-size:18px;font-weight:900;letter-spacing:-1px;box-shadow:0 0 25px var(--gold-glow);transition:var(--transition)}
+.brand-mark:hover{transform:scale(1.08) rotate(5deg)}
+.brand-copy{min-width:0;flex:1}
+.eyebrow{margin:0;color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+.brand-copy h1{font-size:clamp(22px,4vw,28px);line-height:1.1;letter-spacing:-0.02em;margin:2px 0 0;background:linear-gradient(to right,#fff,var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{margin:3px 0 0;color:var(--muted);font-size:12px}
+.subtitle span{color:var(--gold);font-weight:700}
+.header-actions{display:flex;align-items:center;gap:8px}
+.saved-indicator{font-size:11px;color:var(--success);background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:20px;border:1px solid rgba(16,185,129,0.4);white-space:nowrap;animation:pulseGlow 3s infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 5px rgba(16,185,129,0.2)}50%{box-shadow:0 0 15px rgba(16,185,129,0.5)}}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid rgba(251,191,36,0.25);border-radius:var(--radius);padding:18px;margin-bottom:16px;backdrop-filter:blur(20px);box-shadow:var(--shadow);transition:var(--transition);transform:perspective(1000px) translateZ(0);transform-style:preserve-3d}
+.panel:hover{border-color:var(--gold);transform:perspective(1000px) translateY(-4px) translateZ(15px);box-shadow:0 30px 70px rgba(0,0,0,0.95),0 0 45px var(--panel-glow)}
+
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.section-heading h2{margin:2px 0 0;font-size:18px;font-weight:800;letter-spacing:-0.01em;color:#ffffff}
+.section-meta{font-size:13px;color:var(--gold);font-weight:800;background:rgba(251,191,36,0.15);padding:4px 12px;border-radius:12px;border:1px solid rgba(251,191,36,0.4);white-space:nowrap}
+
+/* Team Grid */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:768px){.team-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.team-card{width:100%;text-align:left;padding:14px;border-radius:16px;border:1px solid rgba(251,191,36,0.2);background:linear-gradient(135deg,rgba(251,191,36,0.05),rgba(0,0,0,0.4));color:var(--text);cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;transform:translateZ(0)}
+.team-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(251,191,36,0.25),transparent);opacity:0;transition:var(--transition)}
+.team-card:hover{transform:translateY(-3px) scale(1.01);border-color:var(--gold);box-shadow:0 15px 35px rgba(251,191,36,0.3),inset 0 0 15px rgba(251,191,36,0.2)}
+.team-card:hover::before{opacity:1}
+.team-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.team-name{font-weight:900;font-size:16px;line-height:1.25;letter-spacing:-0.01em;color:#ffffff;overflow-wrap:anywhere}
+.team-count{color:var(--gold-light);font-size:13px;font-weight:900;background:rgba(251,191,36,0.25);padding:3px 9px;border-radius:8px;white-space:nowrap;border:1px solid rgba(251,191,36,0.4)}
+.team-last{display:block;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.3;overflow-wrap:anywhere;position:relative;z-index:1}
+.team-last b{color:var(--gold-light);font-weight:800;font-size:14px}
+
+/* Stats Strip */
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.stats-strip>div{text-align:center;background:rgba(255,255,255,0.03);padding:10px 6px;border-radius:14px;border:1px solid rgba(251,191,36,0.15);transition:var(--transition)}
+.stats-strip>div:hover{border-color:var(--gold);transform:translateY(-2px)}
+.stat-label{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.12em;margin-bottom:2px}
+.stats-strip strong{display:block;color:var(--gold-light);font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:900}
+.stats-strip small{font-size:12px;color:var(--muted);font-weight:700}
+
+/* Wheel Section */
+.wheel-heading{text-align:center;margin:10px 0 2px}
+.wheel-heading h2{font-size:18px;font-weight:900;color:#ffffff}
+.wheel-wrap{position:relative;width:min(72vw,280px);margin:12px auto;aspect-ratio:1}
+@media(min-width:768px){.wheel-wrap{width:min(60vw,340px)}}
+.wheel-wrap canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 15px 35px rgba(0,0,0,0.95));transition:transform 0.1s}
+.wheel-pointer{position:absolute;z-index:3;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--gold-light);filter:drop-shadow(0 5px 8px rgba(0,0,0,0.9));animation:bouncePointer 2s infinite ease-in-out}
+@keyframes bouncePointer{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+.wheel-hub{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,var(--gold-light),#b45309);border:4px solid #fff;color:#000000;font-size:15px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.8);pointer-events:none}
+.selection-status{text-align:center;color:var(--gold-light);font-weight:900;font-size:16px;min-height:24px;margin:6px 0 12px;text-shadow:0 0 15px var(--gold-glow)}
+.spin-row{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* Buttons */
+.button{border:0;border-radius:14px;padding:12px 20px;font:850 13px/1 inherit;letter-spacing:.05em;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;transform:translateZ(0)}
+.button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transition:0.5s}
+.button:hover:not(:disabled)::before{left:100%}
+.button:hover:not(:disabled){transform:translateY(-3px) scale(1.02);filter:brightness(1.15);box-shadow:0 12px 30px rgba(251,191,36,0.4)}
+.button:active:not(:disabled){transform:translateY(-1px) scale(0.98)}
+.button:disabled{opacity:0.35;cursor:not-allowed;transform:none!important}
+.button.primary{background:linear-gradient(135deg,var(--gold),#d97706);color:#000000;box-shadow:0 8px 25px var(--gold-glow);font-weight:900}
+.spin-button{width:100%;max-width:340px;min-height:50px;font-size:15px;letter-spacing:.08em}
+.test-dot{width:6px;height:6px;min-width:6px;min-height:6px;padding:0;border:0;border-radius:50%;background:rgba(251,191,36,0.3);cursor:pointer;transition:var(--transition)}
+.test-dot.armed{background:var(--gold);box-shadow:0 0 15px var(--gold);transform:scale(1.5)}
+.wheel-hint{text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0}
+
+/* Search Area */
+.compact-heading{margin-bottom:10px}
+.available-pill{border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.18);color:#34d399;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:var(--transition)}
+.available-pill:hover{background:rgba(16,185,129,0.3);transform:translateY(-2px) scale(1.05);box-shadow:0 5px 15px rgba(16,185,129,0.35)}
+.selected-team-banner{border:1px solid rgba(251,191,36,0.6);background:rgba(251,191,36,0.15);color:var(--gold-light);border-radius:14px;padding:10px 14px;font-size:16px;font-weight:900;margin-bottom:12px;text-align:center;box-shadow:0 5px 20px rgba(251,191,36,0.15)}
+.player-entry{display:flex;flex-direction:column;gap:10px}
+@media(min-width:640px){.player-entry{display:grid;grid-template-columns:1fr auto;align-items:end}}
+.search-area{position:relative;min-width:0}
+.search-area label{display:block;color:var(--muted);font-size:11px;font-weight:800;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.search-area input{width:100%;height:48px;border-radius:12px;border:1px solid rgba(251,191,36,0.3);background:rgba(0,0,0,0.7);color:#ffffff;padding:0 14px;font:700 16px/1 inherit;outline:none;transition:var(--transition)}
+.search-area input:focus{border-color:var(--gold);box-shadow:0 0 20px var(--gold-glow)}
+.search-area input:disabled{opacity:0.4}
+.suggestions{position:absolute;z-index:25;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow-y:auto;border:1px solid rgba(251,191,36,0.4);border-radius:14px;background:#0d0d0d;box-shadow:0 20px 50px rgba(0,0,0,0.95);backdrop-filter:blur(20px);animation:fadeInDropdown 0.2s cubic-bezier(0.16,1,0.3,1)}
+@keyframes fadeInDropdown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.suggestion{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid rgba(251,191,36,0.15);cursor:pointer;transition:var(--transition)}
+.suggestion:last-child{border-bottom:0}
+.suggestion:hover,.suggestion:focus{background:rgba(251,191,36,0.2);padding-left:18px;outline:0}
+.suggestion > div{min-width:0;flex:1}
+.suggestion strong{display:block;font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;overflow-wrap:anywhere}
+.suggestion small{display:block;color:#fef08a;font-size:14px;font-weight:600;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.suggestion .role{font-size:12px;color:var(--gold);white-space:nowrap;font-weight:800;margin-top:2px}
+.chosen-player{margin-top:8px;padding:10px 14px;background:rgba(16,185,129,0.22);border:1px solid rgba(16,185,129,0.45);border-radius:12px;color:#34d399;font-size:15px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;animation:fadeInDropdown 0.2s ease}
+.confirm-button{height:48px;white-space:nowrap;font-size:14px}
+
+/* History List */
+.history-list{display:grid;grid-template-columns:1fr;gap:8px;max-height:280px;overflow-y:auto;padding-right:4px}
+@media(min-width:640px){.history-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.history-item{display:flex;gap:10px;align-items:center;min-width:0;background:rgba(255,255,255,0.03);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:10px 12px;transition:var(--transition);transform:translateZ(0)}
+.history-item:hover{background:rgba(251,191,36,0.08);border-color:var(--gold);transform:translateX(3px)}
+.history-number{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(251,191,36,0.2);color:var(--gold);font-size:11px;font-weight:900}
+.history-copy{min-width:0;flex:1}
+.history-copy strong{display:block;color:#ffffff;font-size:15px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.history-copy span{display:block;color:var(--gold-light);font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.history-round{margin-left:auto;color:var(--gold);font-size:11px;font-weight:900;white-space:nowrap;background:rgba(251,191,36,0.2);padding:3px 8px;border-radius:6px}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px;font-size:13px}
+
+/* Controls */
+.control-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.button.secondary{background:rgba(251,191,36,0.1);color:#f8fafc;border:1px solid rgba(251,191,36,0.25)}
+.button.secondary:hover{background:rgba(251,191,36,0.2);border-color:var(--gold)}
+.button.danger{background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4)}
+.button.danger-outline{background:transparent;color:#f87171;border:1px solid rgba(239,68,68,0.4);margin-left:auto}
+.button.danger-outline:hover{background:rgba(239,68,68,0.2)}
+.button.small{padding:8px 12px;font-size:11px}
+.hidden{display:none!important}
+
+/* Squad Screen */
+.squad-screen{min-height:70vh}
+.squad-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.back-button{padding:10px 16px;font-size:13px}
+.squad-hero{text-align:center;padding:16px 12px 20px}
+.squad-hero h2{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:6px 0 10px;background:linear-gradient(to right,#fff,var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.squad-total{display:inline-flex;align-items:baseline;gap:6px;padding:6px 16px;border:1px solid rgba(251,191,36,0.4);border-radius:30px;background:rgba(251,191,36,0.15);color:var(--gold-light)}
+.squad-total strong{font-size:20px}
+.squad-total span{font-size:11px;font-weight:900;letter-spacing:.06em}
+.squad-player-list{display:grid;grid-template-columns:1fr;gap:10px;max-width:1200px;margin:0 auto}
+@media(min-width:640px){.squad-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.squad-player-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.squad-player{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:12px 14px;transition:var(--transition);transform:translateZ(0)}
+.squad-player:hover{border-color:var(--gold);transform:translateY(-3px) scale(1.01);box-shadow:0 10px 25px rgba(251,191,36,0.3)}
+.squad-player-avatar,.player-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;background:rgba(251,191,36,0.15);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--gold);border:1px solid rgba(251,191,36,0.4)}
+.squad-player-info{min-width:0;flex:1}
+.squad-player-info strong{display:block;font-size:17px;font-weight:800;color:#ffffff;line-height:1.25;overflow-wrap:anywhere}
+.squad-player-info span{display:block;color:var(--gold-light);font-size:13px;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.squad-player-info span b{color:#ffffff;font-weight:800}
+
+
+/* NPL Squad Announcement Poster */
+.squad-screen{max-width:1500px;margin:0 auto;padding:0 0 28px}.squad-player-list{display:block;max-width:none;width:100%;margin:0}
+.squad-poster{--team:#eab308;--team-rgb:234,179,8;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:radial-gradient(ellipse at 80% 15%,rgba(var(--team-rgb),.24),transparent 36%),linear-gradient(135deg,#071a3c 0%,#06132d 58%,#020817 100%);box-shadow:0 25px 70px rgba(0,0,0,.65);padding:clamp(16px,3vw,34px)}
+.squad-poster:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:repeating-linear-gradient(145deg,transparent 0 42px,rgba(255,255,255,.08) 43px 45px,transparent 46px 90px),radial-gradient(ellipse at 10% 100%,rgba(var(--team-rgb),.3),transparent 38%)}
+.squad-poster-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid rgba(var(--team-rgb),.75);padding:0 0 16px;margin-bottom:22px}
+.squad-poster-kicker{font-size:11px;font-weight:900;letter-spacing:.28em;color:rgba(255,255,255,.7);text-transform:uppercase}
+.squad-poster-title{margin:3px 0 0;font-size:clamp(28px,5vw,58px);font-weight:1000;line-height:.98;letter-spacing:-.045em;text-transform:uppercase;color:#fff;text-shadow:0 5px 24px rgba(0,0,0,.45);overflow-wrap:anywhere}
+.squad-poster-sub{color:var(--team);font-weight:900;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.squad-poster-content{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,.9fr);gap:clamp(14px,2.5vw,30px);align-items:stretch}
+.squad-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);align-content:start}
+.squad-poster-player{min-width:0;text-align:center;position:relative}
+.squad-poster-photo{position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.16);box-shadow:0 9px 24px rgba(0,0,0,.28)}
+.squad-poster-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.squad-poster-photo .photo-placeholder{height:100%;display:grid;place-items:center;color:rgba(255,255,255,.5);font-weight:900;font-size:clamp(24px,4vw,48px)}
+.squad-player-nameplate{display:block;margin-top:5px;padding:6px 4px;background:var(--team);color:#101010;font-size:clamp(9px,.95vw,13px);font-weight:1000;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.squad-player-subline{display:block;color:rgba(255,255,255,.7);font-size:10px;margin-top:4px;line-height:1.2}
+.squad-featured{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;padding:12px 12px 0;border:1px solid rgba(var(--team-rgb),.55);border-radius:16px;background:linear-gradient(180deg,rgba(var(--team-rgb),.16),rgba(0,0,0,.22));overflow:hidden}
+.squad-featured:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8));pointer-events:none;z-index:1}
+.squad-featured-label{position:absolute;top:14px;left:14px;z-index:3;background:#facc15;color:#111;padding:6px 10px;border-radius:3px;font-size:10px;font-weight:1000;letter-spacing:.12em}
+.squad-featured-photo{position:absolute;inset:38px 0 78px;display:flex;align-items:flex-end;justify-content:center}
+.squad-featured-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.squad-featured-photo .photo-placeholder{height:100%;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:76px;font-weight:900}
+.squad-featured-copy{position:relative;z-index:2;padding:0 4px 18px;text-align:center}
+.squad-featured-copy h3{margin:0;color:#fff;font-size:clamp(21px,2.4vw,34px);font-weight:1000;line-height:1.05;text-transform:uppercase;text-shadow:0 3px 15px #000;overflow-wrap:anywhere}
+.squad-featured-copy p{margin:7px 0 0;color:var(--team);font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.squad-poster-empty{grid-column:1/-1;padding:38px 15px;text-align:center;color:rgba(255,255,255,.7);border:1px dashed rgba(255,255,255,.25);border-radius:12px}
+@media(max-width:700px){.squad-poster-content{grid-template-columns:1fr}.squad-featured{grid-row:1;min-height:360px;max-width:100%}.squad-featured-photo{inset:38px 0 72px}.squad-roster{grid-template-columns:repeat(3,minmax(0,1fr))}.squad-poster-head{align-items:flex-start;flex-direction:column}.squad-poster-sub{text-align:left}}
+@media(max-width:420px){.squad-roster{grid-template-columns:repeat(2,minmax(0,1fr))}.squad-featured{min-height:320px}.squad-poster{border-radius:14px;padding:13px}}
+@media(min-width:1024px){
+  .squad-screen{overflow-y:auto!important}
+  .squad-poster{min-height:calc(100vh - 145px)}
+  .squad-poster-content{min-height:calc(100vh - 280px)}
+  .squad-featured{min-height:500px}
+  /* Automatic poster sizing: roster cards scale down as the squad fills up. */
+  .squad-poster[data-squad-size="medium"] .squad-roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .squad-poster[data-squad-size="medium"] .squad-poster-photo{aspect-ratio:5/4}
+  .squad-poster[data-squad-size="medium"] .squad-featured{min-height:460px}
+  .squad-poster[data-squad-size="small"] .squad-roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .squad-poster[data-squad-size="small"] .squad-poster-photo{aspect-ratio:3/2}
+  .squad-poster[data-squad-size="small"] .squad-player-nameplate{margin-top:3px;padding:4px 3px;font-size:10px}
+  .squad-poster[data-squad-size="small"] .squad-player-subline{font-size:8px;margin-top:2px}
+  .squad-poster[data-squad-size="small"] .squad-featured{min-height:430px}
+  .squad-poster[data-squad-size="compact"]{padding:clamp(12px,1.5vw,20px)}
+  .squad-poster[data-squad-size="compact"] .squad-poster-head{padding-bottom:10px;margin-bottom:12px}
+  .squad-poster[data-squad-size="compact"] .squad-poster-title{font-size:clamp(25px,3.4vw,42px)}
+  .squad-poster[data-squad-size="compact"] .squad-poster-content{min-height:0;gap:14px}
+  .squad-poster[data-squad-size="compact"] .squad-roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .squad-poster[data-squad-size="compact"] .squad-poster-photo{aspect-ratio:16/10;border-radius:6px}
+  .squad-poster[data-squad-size="compact"] .squad-player-nameplate{margin-top:3px;padding:4px 2px;font-size:clamp(8px,.72vw,10px);line-height:1.08}
+  .squad-poster[data-squad-size="compact"] .squad-player-subline{font-size:8px;margin-top:2px}
+  .squad-poster[data-squad-size="compact"] .squad-featured{min-height:clamp(390px,calc(100vh - 330px),470px)}
+  .squad-poster[data-squad-size="compact"] .squad-featured-photo{inset:34px 0 68px}
+  .squad-poster[data-squad-size="compact"] .squad-featured-copy{padding-bottom:14px}
+  .squad-poster[data-squad-size="compact"] .squad-featured-copy h3{font-size:clamp(20px,2vw,29px)}
+}
+
+/* Footer */
+.app-footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.18em;margin:30px 0 10px}
+.app-footer span{color:var(--gold);padding:0 4px}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.2);border-radius:10px}
+::-webkit-scrollbar-thumb{background:rgba(251,191,36,0.3);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* ==========================================================================
+   PC WIDESCREEN ONE-VISION DASHBOARD LAYOUT (ZERO PAGE SCROLL)
+   ========================================================================== */
+@media(min-width:1024px){
+  html,body{height:100vh;overflow:hidden}
+  .app-shell{
+    max-width:1760px;
+    width:100%;
+    height:100vh;
+    padding:12px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .brand-header{
+    margin-bottom:0;
+    padding:10px 18px;
+    flex-shrink:0;
+  }
+  .brand-mark{width:44px;height:44px;font-size:16px}
+  .brand-copy h1{font-size:22px}
+  .subtitle{margin-top:1px}
+  .panel{
+    margin-bottom:0;
+    padding:14px 16px;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .panel:hover{transform:none}
+
+  /* 3-Column Bento Grid */
+  #draftScreen{
+    flex:1;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(310px, 1.05fr) minmax(390px, 1.2fr) minmax(360px, 1.15fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "teams wheel pick"
+      "teams wheel history";
+    gap:14px;
+  }
+
+  .dashboard-panel{
+    grid-area:teams;
+    overflow:hidden;
+  }
+  .dashboard-panel .team-grid{
+    grid-template-columns:1fr;
+    gap:8px;
+    flex:1;
+    overflow-y:auto;
+    align-content:stretch;
+  }
+  .dashboard-panel .team-card{
+    padding:10px 14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .dashboard-panel .team-name{font-size:17px}
+  .dashboard-panel .team-last{margin-top:4px;font-size:13px}
+  .dashboard-panel .team-last b{font-size:14px}
+
+  .wheel-panel{
+    grid-area:wheel;
+    justify-content:space-between;
+    align-items:stretch;
+  }
+  .stats-strip{
+    padding-bottom:10px;
+    margin-bottom:6px;
+  }
+  .stats-strip>div{padding:8px 6px}
+  .wheel-heading{margin:2px 0}
+  .wheel-wrap{
+    width:min(34vh, 340px);
+    max-width:100%;
+    margin:4px auto;
+  }
+  .selection-status{margin:4px 0 8px;font-size:17px}
+  .spin-button{min-height:46px;font-size:15px}
+  .wheel-hint{margin-top:6px}
+
+  .pick-panel{
+    grid-area:pick;
+    overflow:visible;
+    z-index:10;
+  }
+  .selected-team-banner{
+    padding:10px 12px;
+    margin-bottom:10px;
+    font-size:17px;
+  }
+  .player-entry{
+    grid-template-columns:1fr auto;
+    align-items:end;
+  }
+
+  .history-panel{
+    grid-area:history;
+    overflow:hidden;
+  }
+  .history-list{
+    flex:1;
+    max-height:none;
+    grid-template-columns:1fr;
+    align-content:start;
+  }
+  .control-row{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
+    flex-shrink:0;
+  }
+
+  .squad-screen{
+    flex:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+  }
+  .squad-topbar{margin-bottom:8px;flex-shrink:0}
+  .squad-hero{padding:6px 12px 12px;flex-shrink:0}
+  .squad-player-list{
+    flex:1;
+    overflow-y:auto;
+    align-content:start;
+    padding-bottom:12px;
+    width:100%;
+  }
+
+  .app-footer{
+    margin:0;
+    padding:2px 0;
+    flex-shrink:0;
+  }
+}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;pointer-events:none;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#000000;padding:12px 24px;border-radius:14px;font-size:15px;font-weight:900;box-shadow:0 15px 35px rgba(0,0,0,0.9),0 0 25px var(--gold-glow);transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modals */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);z-index:100;display:grid;place-items:center;padding:14px;backdrop-filter:blur(20px);animation:fadeInModal 0.25s cubic-bezier(0.16,1,0.3,1)}
+@keyframes fadeInModal{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(20px)}}
+.modal-panel{background:linear-gradient(145deg,#111111,#000000);border:1px solid rgba(251,191,36,0.4);width:100%;max-width:920px;max-height:86vh;border-radius:24px;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,0.95),0 0 50px rgba(251,191,36,0.2);overflow:hidden;animation:scaleUpModal 0.25s cubic-bezier(0.16,1,0.3,1)}
+@keyframes scaleUpModal{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{padding:14px 18px;border-bottom:1px solid rgba(251,191,36,0.2);display:flex;align-items:center;justify-content:space-between;background:rgba(251,191,36,0.05)}
+.modal-header h3{margin:0;font-size:17px;color:var(--gold-light);font-weight:900}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1}
+.modal-search{width:100%;height:46px;border-radius:10px;border:1px solid rgba(251,191,36,0.3);background:rgba(0,0,0,0.8);color:var(--text);padding:0 14px;font:600 15px/1 inherit;outline:none;margin-bottom:12px;transition:var(--transition)}
+.modal-search:focus{border-color:var(--gold);box-shadow:0 0 15px var(--gold-glow)}
+.available-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:768px){.available-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.available-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);border:1px solid rgba(251,191,36,0.2);border-radius:14px;padding:12px 14px;gap:10px;transition:var(--transition);transform:translateZ(0)}
+.available-item:hover{background:rgba(251,191,36,0.1);border-color:var(--gold);transform:translateX(3px)}
+.available-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.available-info{min-width:0;flex:1}
+.available-info strong{display:block;font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;overflow-wrap:anywhere}
+.available-info span{display:block;color:var(--gold-light);font-size:13px;font-weight:600;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:5px;flex-shrink:0}
+.modal-close{background:rgba(251,191,36,0.1);color:var(--text);border:1px solid rgba(251,191,36,0.3);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;font-weight:800;transition:var(--transition)}
+.modal-close:hover{background:rgba(251,191,36,0.25)}
+.password-box{max-width:340px;text-align:center}
+.password-box input{width:100%;height:46px;border-radius:10px;border:1px solid rgba(251,191,36,0.3);background:rgba(0,0,0,0.8);color:var(--text);text-align:center;font-size:20px;letter-spacing:6px;margin:12px 0;outline:none;transition:var(--transition)}
+.password-box input:focus{border-color:var(--gold);box-shadow:0 0 20px var(--gold-glow)}
+.password-actions{display:flex;gap:8px;justify-content:center}
+.form-group{margin-bottom:12px;text-align:left}
+.form-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.form-group input,.form-group select{width:100%;height:42px;border-radius:10px;border:1px solid rgba(251,191,36,0.3);background:rgba(0,0,0,0.8);color:var(--text);padding:0 12px;font:inherit;outline:none;transition:var(--transition)}
+.form-group input[type="file"]{padding:6px;cursor:pointer}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 15px var(--gold-glow)}
+.preview-avatar{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;margin-top:6px;border:2px solid var(--gold);box-shadow:0 0 15px var(--gold-glow)}
+  </style>
+  <title>NPL — Player Draft</title>
+</head>
+<body>
+  <div class="bg-mesh">
+    <div class="mesh-orb"></div>
+    <div class="mesh-orb"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="brand-header">
+      <div  class="brand-mark">NPL</div>
+      <div class="brand-copy">
+        <p class="eyebrow">NAKKA PREMIER LEAGUE</p>
+        <h1>PLAYER DRAFT</h1>
+        <p class="subtitle">6 Teams <span>·</span> 15 Rounds <span>·</span> 90 Picks</p>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="button ghost small hidden" type="button">Install</button>
+        <span class="saved-indicator" id="saveStatus">Saved</span>
+      </div>
+    </header>
+
+    <main id="draftScreen">
+      <section class="panel dashboard-panel" aria-labelledby="teamsHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">FRANCHISES</p><h2 id="teamsHeading">Team squads</h2></div>
+          <span class="section-meta" id="squadSummary">0 / 90</span>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="panel wheel-panel" aria-labelledby="wheelHeading">
+        <div class="stats-strip">
+          <div><span class="stat-label">ROUND</span><strong id="roundCounter">01 <small>/ 15</small></strong></div>
+          <div><span class="stat-label">PICKED</span><strong id="roundPicksCounter">0 <small>/ 6</small></strong></div>
+          <div><span class="stat-label">TOTAL</span><strong id="totalCounter">0 <small>/ 90</small></strong></div>
+        </div>
+        <div class="wheel-heading"><p class="eyebrow">OFFICIAL DRAW</p><h2 id="wheelHeading">Spin team selector</h2></div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="760" height="760" aria-label="Team selection wheel"></canvas>
+          <div class="wheel-hub">NPL</div>
+        </div>
+        <div class="selection-status" id="selectionStatus" aria-live="polite">Ready for first selection</div>
+        <div class="spin-row">
+          <button id="spinBtn" class="button primary spin-button" type="button">SPIN THE WHEEL</button>
+          <button id="testDot" class="test-dot" type="button" aria-label="Test selection" title=""></button>
+        </div>
+        <p class="wheel-hint" id="wheelHint"></p>
+      </section>
+
+      <section class="panel pick-panel" id="playerPanel" aria-labelledby="playerHeading">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">PLAYER DRAFT</p><h2 id="playerHeading">Confirm player pick</h2></div>
+          <span class="available-pill" id="availableCount" title="View available players">115 available</span>
+        </div>
+        <div class="selected-team-banner" id="selectedTeamBanner">Spin wheel to select team</div>
+        <div class="player-entry">
+          <div class="search-area">
+            <label for="playerSearch">Search player name</label>
+            <input id="playerSearch" type="search" placeholder="Type player name…" autocomplete="off" disabled>
+            <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="Matching players"></div>
+            <div id="chosenPlayer" class="chosen-player hidden"></div>
+          </div>
+          <button id="confirmPickBtn" class="button primary confirm-button" type="button" disabled>CONFIRM PICK</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">RECORD</p><h2 id="historyHeading">Draft history</h2></div>
+          <span class="section-meta" id="historyCount">0 picks</span>
+        </div>
+        <div class="history-list" id="historyList"><div class="empty-state">Confirmed picks will appear here.</div></div>
+        <div class="control-row">
+          <button id="undoBtn" class="button secondary small" type="button" disabled>↶ Undo</button>
+          <button id="exportBtn" class="button secondary small" type="button" disabled>↓ CSV</button>
+          <button id="resetBtn" class="button danger-outline small" type="button">Reset</button>
+        </div>
+      </section>
+    </main>
+
+    <section id="squadScreen" class="squad-screen hidden" aria-labelledby="squadTitle">
+      <div class="squad-topbar"><button id="backBtn" class="button secondary back-button" type="button">← Back</button><span class="eyebrow">NAKKA PREMIER LEAGUE</span></div>
+      <div class="squad-hero"><p class="eyebrow">TEAM SQUAD</p><h2 id="squadTitle">Team name</h2><div class="squad-total"><strong id="squadCount">0</strong><span> / 15 PLAYERS</span></div></div>
+      <div id="squadPlayerList" class="squad-player-list"></div>
+    </section>
+
+    <!-- Available Players Modal -->
+    <div id="availableModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 id="modalTitle">Available (<span id="modalAvailableCount">0</span>)</h3>
+          <div style="display:flex;gap:6px">
+            <button id="addAllPlayersBtn" class="button primary small" type="button" title="Restore default players">+ Restore All</button>
+            <button id="addPlayerBtn" class="button secondary small" type="button">+ New</button>
+            <button id="modalCloseBtn" class="modal-close" type="button">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <input id="modalSearchInput" class="modal-search" type="search" placeholder="Filter by name, father, role…" autocomplete="off">
+          <div id="modalAvailableList" class="available-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit/Add Player Modal -->
+    <div id="editPlayerModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-panel" style="max-width:380px">
+        <div class="modal-header">
+          <h3 id="editModalTitle">Edit Player</h3>
+          <button id="editModalClose" class="modal-close" type="button">✕</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editPlayerId">
+          <div class="form-group">
+            <label>Player Name</label>
+            <input id="editName" type="text" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Father's Name</label>
+            <input id="editFather" type="text" placeholder="Father's name">
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="editRole">
+              <option value="Batsman">Batsman</option>
+              <option value="All-rounder">All-rounder</option>
+              <option value="Bowler">Bowler</option>
+              <option value="Wicket Keeper">Wicket Keeper</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gallery Photo</label>
+            <input id="editImageFile" type="file" accept="image/*">
+            <img id="imagePreview" class="preview-avatar hidden" alt="Preview">
+          </div>
+          <div style="margin-top:16px">
+            <button id="editSaveBtn" class="button primary" style="width:100%" type="button">Save Player</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Prompt Modal -->
+    <div id="passwordModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+      <div class="modal-panel password-box">
+        <div class="modal-header" style="justify-content:center;border-bottom:0;padding-bottom:0">
+          <h3 id="pwTitle">Admin Verification</h3>
+        </div>
+        <div class="modal-body" style="text-align:center">
+          <p style="color:var(--muted);font-size:12px;margin:0">Enter passcode :</p>
+          <input id="pwInput" type="password" maxlength="6" placeholder="••••" autocomplete="off">
+          <div class="password-actions">
+            <button id="pwSubmitBtn" class="button primary" type="button">Confirm</button>
+            <button id="pwCancelBtn" class="button secondary" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer"><span>·</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+window.NPL_PLAYERS = [{"id":115,"name":"Hamid Raza","father":"Muhammad Ismail","role":"All-rounder"},{"id":1,"name":"M Asim Awan","father":"M Ashraf Awan","role":"Batsman"},{"id":2,"name":"Zeeshan awan","father":"Abdul Rasheed","role":"All-rounder"},{"id":3,"name":"Mehboob yousaf","father":"Muhammad yousaf","role":"Batsman"},{"id":4,"name":"Mubeen awan","father":"Liaquat","role":"Batsman"},{"id":5,"name":"Asad awan","father":"Abdul Rehman","role":"Batsman"},{"id":6,"name":"Muhammad shafan","father":"Muhammad saleem awan","role":"All-rounder"},{"id":7,"name":"Hammad","father":"Anwar","role":"All-rounder"},{"id":8,"name":"Saqib Awan","father":"Javad Akhtar","role":"All-rounder"},{"id":9,"name":"M Hammad","father":"Saddique","role":"Batsman"},{"id":10,"name":"Muhammad Nasar","father":"Peer khan","role":"All-rounder"},{"id":11,"name":"Zain iqbal","father":"Muhammad iqbal","role":"All-rounder"},{"id":12,"name":"Zulqarnain Naini","father":"Muhammad Tariq","role":"Batsman"},{"id":13,"name":"Uzaif Javed","father":"M javed","role":"All-rounder"},{"id":14,"name":"Sami ullah","father":"Muhammad Arif","role":"Bowler"},{"id":15,"name":"Abdul Manan (Mani)","father":"Abdul Raheem","role":"All-rounder"},{"id":16,"name":"Ayan Naeem","father":"Muhammad Naeem","role":"Batsman"},{"id":17,"name":"Abbas ali","father":"Gulaam Mustafa","role":"Batsman"},{"id":18,"name":"Abeer naeem","father":"Muhammad naeem yousaf","role":"All-rounder"},{"id":19,"name":"Malik Adnan","father":"M Pervaiz Awan","role":"All-rounder"},{"id":20,"name":"Muhammad Adil","father":"Muhammad Javed","role":"Batsman"},{"id":21,"name":"Amir Suleman","father":"Muhammad Suleman Khan","role":"All-rounder"},{"id":22,"name":"Anas Sajid","father":"Sajid Idrees","role":"All-rounder"},{"id":23,"name":"Tayyab Bantu","father":"M Akseer Awan","role":"Batsman"},{"id":24,"name":"Qadir Awan","father":"M Sadiq Awan","role":"Batsman"},{"id":25,"name":"Ahtisham Ahmed","father":"M Iftikhar","role":"All-rounder"},{"id":26,"name":"Ehsaan Imtiaz","father":"Muhammad Imtiaz","role":"Bowler"},{"id":27,"name":"Muhammad Saleem Awan","father":"Muhammad yousaf zakhmi","role":"Wicket Keeper"},{"id":28,"name":"Ahmed Zulfiqar","father":"Zulfiqar Ali","role":"All-rounder"},{"id":29,"name":"M Abraiz Rehman","father":"Noor ul rehman","role":"All-rounder"},{"id":30,"name":"Gulraiz Rehman","father":"Noor rehman","role":"All-rounder"},{"id":31,"name":"Ebad Awan","father":"Naveed suleman","role":"Batsman"},{"id":32,"name":"Ehsan Aslam","father":"Muhammad Aslam","role":"All-rounder"},{"id":33,"name":"Ali wajid","father":"Abdul wajid","role":"Batsman"},{"id":34,"name":"Saqib Javed","father":"Javed","role":"Batsman"},{"id":35,"name":"Sardar Adnan","father":"Abdul Razzaq","role":"All-rounder"},{"id":36,"name":"Hassan","father":"Rashid","role":"All-rounder"},{"id":37,"name":"Uzair Wajid","father":"Wajid","role":"All-rounder"},{"id":38,"name":"Danii Leftii","father":"Riyasat awan","role":"All-rounder"},{"id":39,"name":"Rajab Leftii","father":"Riyasat Awan","role":"All-rounder"},{"id":40,"name":"Hashim Awan","father":"Muhammad Asif","role":"All-rounder"},{"id":41,"name":"Saif Awan","father":"Muhammad Aksar","role":"All-rounder"},{"id":42,"name":"Ali Rehman","father":"Muhammad Javed","role":"All-rounder"},{"id":43,"name":"Kamran Pervaiz","father":"M Pervaiz","role":"Batsman"},{"id":44,"name":"Haseeb awan","father":"Sajid awan","role":"Bowler"},{"id":45,"name":"Muhammad Anees","father":"Muhammad jamil","role":"All-rounder"},{"id":46,"name":"Saith Abdul Hannan Awan","father":"Saith Adeel Awan","role":"All-rounder"},{"id":47,"name":"Saith Ayyan Awan","father":"Saith Aqeel awan","role":"All-rounder"},{"id":48,"name":"Muhammad Adnan","father":"Muhammad Ismail","role":"Batsman"},{"id":49,"name":"Abdul sattar","father":"Mir afzal","role":"Batsman"},{"id":50,"name":"Muhammad Umair","father":"Muhammad Zubair","role":"Batsman"},{"id":51,"name":"Moavia Sajid","father":"Muhammad Sajid","role":"Bowler"},{"id":52,"name":"Zaheer Ahmed","father":"Muhammad Bashir","role":"Wicket Keeper"},{"id":53,"name":"M waqas","father":"M Bashir","role":"All-rounder"},{"id":54,"name":"Muhammad yasir","father":"Muhammad jamil","role":"All-rounder"},{"id":55,"name":"Ahsan awan","father":"Insaar mustafa","role":"Batsman"},{"id":56,"name":"Ammad asghar","father":"Ali asghar","role":"Batsman"},{"id":57,"name":"Wasiq awan","father":"Imtiaz awan","role":"Bowler"},{"id":58,"name":"Asad saleem","father":"Muhammad saleem","role":"Batsman"},{"id":59,"name":"Ahmed imran","father":"Muhammad imran","role":"Bowler"},{"id":60,"name":"Taha Nadeem","father":"Muhammad Nadeem","role":"Bowler"},{"id":61,"name":"Faraz Awan","father":"Javed Awan","role":"All-rounder"},{"id":62,"name":"Abdull waheed","father":"Abdur Rehman","role":"All-rounder"},{"id":63,"name":"Muhammad saleem","father":"Abdur Rehman","role":"All-rounder"},{"id":64,"name":"Maani","father":"Parwaiz","role":"Bowler"},{"id":65,"name":"M.Naveed","father":"Gohar Rehman","role":"Batsman"},{"id":66,"name":"Rehman Mani","father":"Khursheed Awan","role":"Batsman"},{"id":67,"name":"Muhammad Aqeel Awan","father":"Muhammad Yousaf","role":"All-rounder"},{"id":68,"name":"Mohammed Abdullah Aqeel","father":"Aqeel Awan","role":"All-rounder"},{"id":69,"name":"Amjid Aslam","father":"M Aslam","role":"All-rounder"},{"id":70,"name":"Muhammad Saeed","father":"Muhammad Nazeer","role":"All-rounder"},{"id":71,"name":"Baber Jamil","father":"Muhammad Jamil","role":"Batsman"},{"id":72,"name":"Muhammad Sajjad","father":"Abdul Rahman","role":"Batsman"},{"id":73,"name":"Abdullah Gulzar","father":"Gulzar Awan","role":"Batsman"},{"id":74,"name":"Zainawan","father":"Chanzaib awan","role":"All-rounder"},{"id":75,"name":"Faizan Tariq","father":"Muhammad Tariq","role":"All-rounder"},{"id":76,"name":"Zainawan","father":"Chanzaib awan","role":"All-rounder"},{"id":77,"name":"Mursil awan","father":"Chanzain awan","role":"All-rounder"},{"id":78,"name":"Fahad Rasheed","father":"Abdul rasheed","role":"Bowler"},{"id":79,"name":"Kainaam Shakeel","father":"Malik Shakeel Awan","role":"All-rounder"},{"id":80,"name":"Basit awan","father":"Bashir","role":"Bowler"},{"id":81,"name":"Nouman Chanzaib","father":"Muhammad Chanzaib","role":"All-rounder"},{"id":82,"name":"Muhammad Ejaz","father":"Muhammad Iqbal","role":"All-rounder"},{"id":83,"name":"Riafat Aziz","father":"Aziz Ur Rehman","role":"All-rounder"},{"id":84,"name":"Subhan Pervaiz","father":"Muhammad Pervaiz","role":"All-rounder"},{"id":85,"name":"Afaq Bashir","father":"Muhammad Bashir","role":"Batsman"},{"id":86,"name":"Kizhar Awan","father":"Bashir Awan","role":"Batsman"},{"id":87,"name":"Muhammad Ammad","father":"Muhammad Saleem","role":"Bowler"},{"id":88,"name":"Faizan Ahmad","father":"Muhammad Shafique","role":"All-rounder"},{"id":89,"name":"Zeeshan Aslam","father":"Muhammad Aslam","role":"Batsman"},{"id":90,"name":"Waqas Ashraf","father":"Muhammad Ashraf","role":"All-rounder"},{"id":91,"name":"Hafiz Azeem Sadiq","father":"Muhammad Sadiq","role":"Bowler"},{"id":92,"name":"Waseem malinga","father":"Saleem","role":"All-rounder"},{"id":93,"name":"Mahfooz Fareed","father":"Muhammad Fareed","role":"Batsman"},{"id":94,"name":"Muhammad Hafeez","father":"Muhammad Fareed","role":"All-rounder"},{"id":95,"name":"Moiz Awan","father":"Saith Shafaqat Awan","role":"All-rounder"},{"id":96,"name":"Hassan Awan","father":"Saith Shafaqat Awan","role":"Batsman"},{"id":97,"name":"Muhammad Ali","father":"Muhammad pervaz","role":"Batsman"},{"id":98,"name":"SARDAR UZAIR","father":"Sardar Faiz","role":"Batsman"},{"id":99,"name":"Muhammad Amir","father":"Muhammad Ashraf","role":"All-rounder"},{"id":100,"name":"Saifullah Imtiaz","father":"Muhammad Imtiaz","role":"Batsman"},{"id":101,"name":"Hamza anwar","father":"Anwar ul mustafa","role":"All-rounder"},{"id":102,"name":"Ibrahim lefti","father":"Muhammad Jamil","role":"All-rounder"},{"id":103,"name":"Jawad","father":"Younas","role":"Batsman"},{"id":104,"name":"Waseem Awan","father":"Wali Muhammad","role":"Batsman"},{"id":105,"name":"TofeeQ","father":"Zaman","role":"All-rounder"},{"id":106,"name":"AHMAR WAQAS AWAN","father":"WAQAS AWAN SHARJAH","role":"Batsman"},{"id":107,"name":"Daniyal","father":"M khorsheed","role":"All-rounder"},{"id":108,"name":"Waqar vikii","father":"Abdul rasheed","role":"Batsman"},{"id":109,"name":"Mohsin Saleem","father":"Muhammad saleem","role":"Batsman"},{"id":110,"name":"Ashar Nadeem","father":"Muhammad Nadeem","role":"All-rounder"},{"id":111,"name":"ZEESHAN AHMAD","father":"IFTIKHAR AHMAD ( LATE)","role":"Batsman"},{"id":112,"name":"Ramish awan","father":"Abdul rasheed","role":"All-rounder"},{"id":113,"name":"Waqas Zaman","father":"Muhammad Zaman","role":"Batsman"},{"id":114,"name":"Khursheed Awan","father":"Fazlur Rehman","role":"Batsman"}];
+  </script>
+  <script>
+'use strict';
+(() => {
+  const TEAMS = [
+    'Bara Nakka Capitals', 'Nachrat Badshah', 'Changdar Kings',
+    'Lundia Patti Stars', 'Royal Challenger Nakka', 'Pattia Panthers'
+  ];
+  const COLORS = ['#eab308', '#2563eb', '#dc2626', '#16a34a', '#ec4899', '#f97316'];
+  const ROUNDS = 15, PICKS_PER_ROUND = 6, TOTAL_PICKS = 90, SPIN_MS = 10000;
+  const STORAGE_KEY = 'npl-draft-state-v4';
+  const PLAYERS_STORAGE_KEY = 'npl-players-state-v4';
+  const TEAM_STYLES = {
+    'Bara Nakka Capitals': {color:'#eab308',rgb:'234,179,8',text:'BARA NAKKA CAPITALS'},
+    'Nachrat Badshah': {color:'#2563eb',rgb:'37,99,235',text:'NACHRAT BADSHAH'},
+    'Changdar Kings': {color:'#dc2626',rgb:'220,38,38',text:'CHANGDAR KINGS'},
+    'Lundia Patti Stars': {color:'#16a34a',rgb:'22,163,74',text:'LUNDIA PATTI STARS'},
+    'Royal Challenger Nakka': {color:'#ec4899',rgb:'236,72,153',text:'ROYAL CHALLENGER NAKKA'},
+    'Pattia Panthers': {color:'#f97316',rgb:'249,115,22',text:'PATTIA PANTHERS'}
+  };
+  const CORRECT_PASS = '1122';
+  const $ = id => document.getElementById(id);
+  const canvas = $('wheelCanvas'), ctx = canvas.getContext('2d');
+  let players = [], picks = [], selectedTeam = null, selectedPlayerId = null;
+  let angle = 0, spinning = false, forceNext = false, squadTeam = null, pendingAction = null;
+  let actionTargetId = null, tempImageBase64 = null;
+  let toastTimer = null;
+
+  function loadPlayers() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLAYERS_STORAGE_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length > 0) {
+        players = saved;
+        return;
+      }
+    } catch (_) {}
+    players = JSON.parse(JSON.stringify(window.NPL_PLAYERS || []));
+  }
+  function persistPlayers() {
+    try { localStorage.setItem(PLAYERS_STORAGE_KEY, JSON.stringify(players)); } catch (_) {}
+  }
+
+  function loadSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!saved || saved.version !== 4 || !Array.isArray(saved.picks)) return;
+      const validIds = new Set(players.map(p => p.id));
+      picks = saved.picks.filter(p => TEAMS.includes(p.team) && validIds.has(p.playerId) && Number.isInteger(p.round) && p.round >= 1 && p.round <= ROUNDS).slice(0, TOTAL_PICKS);
+      const usedPlayers = new Set(), usedTeams = new Set();
+      picks = picks.filter(p => {
+        const key = `${p.round}|${p.team}`;
+        if (usedPlayers.has(p.playerId) || usedTeams.has(key)) return false;
+        usedPlayers.add(p.playerId); usedTeams.add(key); return true;
+      });
+      angle = Number.isFinite(saved.angle) ? saved.angle : 0;
+      forceNext = !!saved.forceNext;
+      const expectedRound = currentRound();
+      selectedTeam = TEAMS.includes(saved.selectedTeam) && availableTeams().includes(saved.selectedTeam) && picks.length < TOTAL_PICKS && expectedRound <= ROUNDS ? saved.selectedTeam : null;
+    } catch (_) { picks = []; selectedTeam = null; }
+  }
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({version:4,picks,angle,forceNext,selectedTeam}));
+      $('saveStatus').textContent = 'Saved';
+    } catch (_) { $('saveStatus').textContent = 'Error'; }
+  }
+  function currentRound() { return Math.min(ROUNDS, Math.floor(picks.length / PICKS_PER_ROUND) + 1); }
+  function picksInRound(round=currentRound()) { return picks.filter(p => p.round === round); }
+  function availableTeams() {
+    if (picks.length >= TOTAL_PICKS) return [];
+    const used = new Set(picksInRound().map(p => p.team));
+    return TEAMS.filter(t => !used.has(t));
+  }
+  function pickedIds() { return new Set(picks.map(p => p.playerId)); }
+  function availablePlayers() { const used = pickedIds(); return players.filter(p => !used.has(p.id)); }
+  function teamPicks(team) { return picks.filter(p => p.team === team); }
+  function playerById(id) { return players.find(p => p.id === id); }
+  function showToast(message) {
+    const el = $('toast'); el.textContent = message; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+  function drawWheel() {
+    const size = canvas.width, center = size / 2, radius = size * .44, step = Math.PI * 2 / TEAMS.length;
+    ctx.clearRect(0,0,size,size);
+    TEAMS.forEach((team,i) => {
+      const start = angle + i * step - Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(center,center); ctx.arc(center,center,radius,start,start+step); ctx.closePath();
+      ctx.fillStyle = COLORS[i]; ctx.fill(); ctx.strokeStyle = '#fbbf2435'; ctx.lineWidth = 4; ctx.stroke();
+      const isPicked = picksInRound().some(p => p.team === team);
+      if (isPicked) { ctx.save(); ctx.beginPath(); ctx.moveTo(center,center); ctx.arc(center,center,radius,start,start+step); ctx.closePath(); ctx.fillStyle = '#000000ee'; ctx.fill(); ctx.restore(); }
+      ctx.save(); ctx.translate(center,center); ctx.rotate(start + step/2); ctx.textAlign='right'; ctx.textBaseline='middle';
+      ctx.fillStyle = isPicked ? '#52525b' : '#fff'; ctx.shadowColor='rgba(0,0,0,0.95)'; ctx.shadowBlur=7;
+      const fontSize = team.length > 18 ? 26 : 31; ctx.font = `900 ${fontSize}px system-ui, sans-serif`;
+      ctx.fillText(team, radius * .88, 0, radius * .72); ctx.restore();
+    });
+    ctx.beginPath(); ctx.arc(center,center,radius+2,0,Math.PI*2); ctx.strokeStyle='rgba(251,191,36,0.4)'; ctx.lineWidth=6; ctx.stroke();
+  }
+  function renderTeams() {
+    const grid = $('teamGrid'); grid.innerHTML = '';
+    TEAMS.forEach(team => {
+      const squad = teamPicks(team), last = squad[squad.length-1];
+      const card = document.createElement('button'); card.type='button'; card.className='team-card';
+      card.setAttribute('aria-label', `${team}, ${squad.length} players selected. Open squad.`);
+      const top = document.createElement('span'); top.className='team-card-top';
+      const name = document.createElement('span'); name.className='team-name'; name.textContent=team;
+      const count = document.createElement('span'); count.className='team-count'; count.textContent=`${squad.length}/15`;
+      top.append(name,count);
+      const lastLine = document.createElement('span'); lastLine.className='team-last';
+      const label = document.createElement('span'); label.textContent = 'Last: ';
+      const player = document.createElement('b'); player.textContent = last ? last.playerName : '—';
+      lastLine.append(label,player); card.append(top,lastLine);
+      card.addEventListener('click', () => openSquad(team)); grid.append(card);
+    });
+  }
+  function renderHistory() {
+    const list = $('historyList'); list.innerHTML='';
+    if (!picks.length) { const empty=document.createElement('div'); empty.className='empty-state'; empty.textContent='Confirmed picks will appear here.'; list.append(empty); $('historyCount').textContent='0 picks'; return; }
+    picks.forEach((pick,index) => {
+      const item=document.createElement('div'); item.className='history-item';
+      const number=document.createElement('span'); number.className='history-number'; number.textContent=String(index+1).padStart(2,'0');
+      const copy=document.createElement('span'); copy.className='history-copy';
+      const player=document.createElement('strong'); player.textContent=pick.playerName;
+      const team=document.createElement('span'); team.textContent=pick.team;
+      const round=document.createElement('span'); round.className='history-round'; round.textContent=`R${pick.round}`;
+      copy.append(player,team); item.append(number,copy,round); list.append(item);
+    });
+    $('historyCount').textContent=`${picks.length} picks`;
+    list.scrollTop = list.scrollHeight;
+  }
+  function renderCounters() {
+    const round=currentRound(), roundDone=picksInRound(round).length, complete=picks.length>=TOTAL_PICKS;
+    $('roundCounter').innerHTML = `${String(complete?ROUNDS:round).padStart(2,'0')} <small>/ 15</small>`;
+    $('roundPicksCounter').innerHTML = `${complete?6:roundDone} <small>/ 6</small>`;
+    $('totalCounter').innerHTML = `${picks.length} <small>/ 90</small>`;
+    $('squadSummary').textContent = `${picks.length} / 90`;
+    const availCount = availablePlayers().length;
+    $('availableCount').textContent = `${availCount} available`;
+    $('undoBtn').disabled = picks.length === 0;
+    $('exportBtn').disabled = picks.length === 0;
+  }
+  function updatePlayerPanelState() {
+    const banner = $('selectedTeamBanner'), search = $('playerSearch'), confirmBtn = $('confirmPickBtn');
+    const complete = picks.length >= TOTAL_PICKS;
+    // A team may spin once, then must complete a player pick before spinning again.
+    $('spinBtn').disabled = spinning || !!selectedTeam || complete || availableTeams().length === 0;
+    if (complete) {
+      banner.textContent = 'Draft complete! All 90 picks finished.';
+      search.disabled = true; confirmBtn.disabled = true; return;
+    }
+    if (!selectedTeam) {
+      banner.textContent = currentRound() > ROUNDS ? 'Draft complete.' : `Round ${currentRound()}: Spin wheel to choose team`;
+      search.disabled = true; confirmBtn.disabled = true; return;
+    }
+    banner.textContent = `Active Team (Round ${currentRound()}): ${selectedTeam}`;
+    search.disabled = false;
+    confirmBtn.disabled = !selectedPlayerId;
+  }
+  function selectPlayer(player) {
+    selectedPlayerId = player.id;
+    $('playerSearch').value = player.name;
+    $('suggestions').classList.add('hidden');
+    const chosen = $('chosenPlayer');
+    chosen.textContent = `Selected: ${player.name} (${player.role} — Father: ${player.father})`;
+    chosen.classList.remove('hidden');
+    $('confirmPickBtn').disabled = !selectedTeam;
+  }
+  function clearPlayerSelection() {
+    selectedPlayerId = null;
+    $('playerSearch').value = '';
+    $('suggestions').classList.add('hidden');
+    $('chosenPlayer').classList.add('hidden');
+    $('confirmPickBtn').disabled = true;
+  }
+  function handleSearchInput() {
+    const query = $('playerSearch').value.trim().toLowerCase();
+    const suggestions = $('suggestions');
+    suggestions.innerHTML = '';
+    if (!query) { suggestions.classList.add('hidden'); return; }
+    const matches = availablePlayers().filter(p => p.name.toLowerCase().includes(query) || p.role.toLowerCase().includes(query) || p.father.toLowerCase().includes(query)).slice(0, 8);
+    if (!matches.length) { suggestions.classList.add('hidden'); return; }
+    matches.forEach(p => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'suggestion';
+      const info = document.createElement('div');
+      const name = document.createElement('strong'); name.textContent = p.name;
+      const meta = document.createElement('small'); meta.textContent = `Father: ${p.father}`;
+      info.append(name, meta);
+      const role = document.createElement('span'); role.className = 'role'; role.textContent = p.role;
+      btn.append(info, role);
+      btn.addEventListener('click', () => selectPlayer(p));
+      suggestions.append(btn);
+    });
+    suggestions.classList.remove('hidden');
+  }
+  function confirmPick() {
+    if (!selectedTeam || !selectedPlayerId) return;
+    const player = playerById(selectedPlayerId);
+    if (!player || pickedIds().has(player.id)) { showToast('Player already drafted.'); return; }
+    const round = currentRound();
+    const pickedTeam = selectedTeam;
+    picks.push({ round, team: pickedTeam, playerId: player.id, playerName: player.name });
+    persist();
+    showToast(`Picked: ${player.name} → ${selectedTeam}`);
+    selectedTeam = null; clearPlayerSelection();
+    renderAll();
+    if (picks.length >= TOTAL_PICKS) { showToast('Draft completed successfully!'); }
+  }
+
+  function requestPassword(actionType, targetId = null) {
+    pendingAction = actionType;
+    actionTargetId = targetId;
+    $('pwInput').value = '';
+    $('passwordModal').classList.remove('hidden');
+    setTimeout(() => $('pwInput').focus(), 50);
+  }
+  function handlePasswordSubmit() {
+    const entered = $('pwInput').value.trim();
+    if (entered !== CORRECT_PASS) {
+      showToast('Incorrect passcode!');
+      $('pwInput').value = '';
+      return;
+    }
+    $('passwordModal').classList.add('hidden');
+    const act = pendingAction, target = actionTargetId;
+    pendingAction = null; actionTargetId = null;
+    if (act === 'undo') executeUndo();
+    else if (act === 'export') executeExport();
+    else if (act === 'reset') executeReset();
+    else if (act === 'edit_player') openEditPlayerModal(target);
+    else if (act === 'delete_player') executeDeletePlayer(target);
+    else if (act === 'add_player') openAddPlayerModal();
+    else if (act === 'add_all_players') executeAddAllPlayers();
+  }
+  function closePasswordModal() {
+    $('passwordModal').classList.add('hidden');
+    pendingAction = null; actionTargetId = null;
+  }
+
+  function executeUndo() {
+    if (!picks.length) return;
+    const removed = picks.pop();
+    persist(); selectedTeam = null; clearPlayerSelection();
+    showToast(`Undone: ${removed.playerName}`);
+    renderAll();
+  }
+  function executeReset() {
+    picks = []; selectedTeam = null; angle = 0; forceNext = false;
+    persist(); clearPlayerSelection(); renderAll();
+    showToast('Draft reset.');
+  }
+  function executeExport() {
+    if (!picks.length) return;
+    let csv = 'Pick,Round,Team,Player ID,Player Name,Role,Father\n';
+    picks.forEach((p, idx) => {
+      const pl = playerById(p.playerId);
+      csv += `${idx+1},${p.round},"${p.team}",${p.playerId},"${p.playerName}","${pl ? pl.role : ''}","${pl ? pl.father : ''}"\n`;
+    });
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'npl-draft-results.csv';
+    link.click(); URL.revokeObjectURL(url);
+    showToast('CSV exported!');
+  }
+
+  function openSquad(team) {
+    squadTeam = team;
+    $('draftScreen').classList.add('hidden');
+    $('squadScreen').classList.remove('hidden');
+    const kit = TEAM_STYLES[team] || TEAM_STYLES[TEAMS[0]];
+    $('squadTitle').textContent = team;
+    const oldHero = $('squadScreen').querySelector('.squad-hero');
+    if (oldHero) oldHero.classList.add('hidden');
+    const squad = teamPicks(team);
+    $('squadCount').textContent = squad.length;
+    const list = $('squadPlayerList');
+    list.className = 'squad-player-list';
+    list.innerHTML = '';
+    const poster = document.createElement('section');
+    poster.className = 'squad-poster';
+    poster.dataset.squadSize = squad.length <= 4 ? 'large' : squad.length <= 8 ? 'medium' : squad.length <= 12 ? 'small' : 'compact';
+    poster.style.setProperty('--team',kit.color);
+    poster.style.setProperty('--team-rgb',kit.rgb);
+    const head = document.createElement('header'); head.className='squad-poster-head';
+    const headCopy=document.createElement('div');
+    const kicker=document.createElement('div');kicker.className='squad-poster-kicker';kicker.textContent='Nakka Premier League';
+    const title=document.createElement('h2');title.className='squad-poster-title';title.textContent=team;
+    headCopy.append(kicker,title);
+    const sub=document.createElement('div');sub.className='squad-poster-sub';sub.textContent=`Official Team Squad · ${squad.length}/15 Players`;
+    head.append(headCopy,sub); poster.append(head);
+    if (!squad.length) {
+      const empty=document.createElement('div');empty.className='squad-poster-empty';empty.textContent='No players drafted yet. Your squad announcement will appear here after the first pick.';
+      poster.append(empty);list.append(poster);return;
+    }
+    const content=document.createElement('div');content.className='squad-poster-content';
+    const roster=document.createElement('div');roster.className='squad-roster';
+    const featured=document.createElement('article');featured.className='squad-featured';
+    const first=squad[0];
+    const firstPlayer=playerById(first.playerId);
+    const featuredLabel=document.createElement('span');featuredLabel.className='squad-featured-label';featuredLabel.textContent='ICON PLAYER';
+    const featuredPhoto=document.createElement('div');featuredPhoto.className='squad-featured-photo';
+    if(firstPlayer && firstPlayer.image){
+      const img=document.createElement('img');img.alt=first.playerName;img.src=firstPlayer.image;img.dataset.playerId=first.playerId;img.dataset.team=team;featuredPhoto.append(img);
+    } else {const placeholder=document.createElement('div');placeholder.className='photo-placeholder';placeholder.textContent=(first.playerName||'P').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();featuredPhoto.append(placeholder);}
+    const featuredCopy=document.createElement('div');featuredCopy.className='squad-featured-copy';
+    const featuredName=document.createElement('h3');featuredName.textContent=first.playerName;
+    const featuredRole=document.createElement('p');featuredRole.textContent=(firstPlayer?firstPlayer.role:'First team selection')+' · Pick 01';
+    featuredCopy.append(featuredName,featuredRole);
+    featured.append(featuredLabel,featuredPhoto,featuredCopy);
+    squad.slice(1).forEach((pick,index)=>{
+      const pl=playerById(pick.playerId);
+      const card=document.createElement('article');card.className='squad-poster-player';
+      const photo=document.createElement('div');photo.className='squad-poster-photo';
+      if(pl && pl.image){
+        const img=document.createElement('img');img.src=pl.image;img.alt=pick.playerName;photo.append(img);
+      } else {const placeholder=document.createElement('div');placeholder.className='photo-placeholder';placeholder.textContent=String(index+2).padStart(2,'0');photo.append(placeholder);}
+      const name=document.createElement('strong');name.className='squad-player-nameplate';name.textContent=pick.playerName;
+      const subline=document.createElement('span');subline.className='squad-player-subline';subline.textContent=(pl?pl.role:'Player')+' · Pick '+String(index+2).padStart(2,'0');
+      card.append(photo,name,subline);
+      roster.append(card);
+    });
+    content.append(roster,featured);poster.append(content);
+    list.append(poster);
+  }
+  function closeSquad() {
+    squadTeam = null;
+    $('squadScreen').classList.add('hidden');
+    const oldHero = $('squadScreen').querySelector('.squad-hero');
+    if (oldHero) oldHero.classList.remove('hidden');
+    $('draftScreen').classList.remove('hidden');
+  }
+
+  function openAvailableModal() {
+    $('modalAvailableCount').textContent = availablePlayers().length;
+    renderModalList();
+    $('availableModal').classList.remove('hidden');
+    $('modalSearchInput').focus();
+  }
+  function closeAvailableModal() {
+    $('availableModal').classList.add('hidden');
+  }
+  function renderModalList() {
+    const query = $('modalSearchInput').value.trim().toLowerCase();
+    const list = $('modalAvailableList');
+    list.innerHTML = '';
+    const avail = availablePlayers().filter(p => 
+      p.name.toLowerCase().includes(query) || 
+      p.role.toLowerCase().includes(query) || 
+      p.father.toLowerCase().includes(query)
+    );
+    if (!avail.length) {
+      list.innerHTML = '<div class="empty-state">No matching players available.</div>';
+      return;
+    }
+    avail.forEach(p => {
+      const item = document.createElement('div'); item.className = 'available-item';
+      
+      const leftDiv = document.createElement('div'); leftDiv.className = 'available-left';
+      if (p.image) {
+        const img = document.createElement('img'); img.className = 'player-avatar'; img.src = p.image; img.alt = p.name;
+        leftDiv.append(img);
+      } else {
+        const initials = document.createElement('div'); initials.className = 'player-avatar'; initials.textContent = p.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+        leftDiv.append(initials);
+      }
+
+      const info = document.createElement('div'); info.className = 'available-info';
+      const name = document.createElement('strong'); name.textContent = p.name;
+      const meta = document.createElement('span'); meta.textContent = `${p.role} · Father: ${p.father}`;
+      info.append(name, meta);
+      leftDiv.append(info);
+      item.append(leftDiv);
+      
+      const actions = document.createElement('div'); actions.className = 'item-actions';
+      
+      const pickBtn = document.createElement('button'); pickBtn.type = 'button'; pickBtn.className = 'button primary small';
+      pickBtn.textContent = 'Pick';
+      pickBtn.disabled = !selectedTeam;
+      pickBtn.addEventListener('click', () => {
+        if (!selectedTeam) { showToast('Select a team via wheel first!'); return; }
+        selectPlayer(p);
+        closeAvailableModal();
+      });
+
+      const editBtn = document.createElement('button'); editBtn.type = 'button'; editBtn.className = 'button secondary small';
+      editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', () => requestPassword('edit_player', p.id));
+
+      const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'button danger small';
+      delBtn.textContent = 'Del';
+      delBtn.addEventListener('click', () => requestPassword('delete_player', p.id));
+
+      actions.append(pickBtn, editBtn, delBtn);
+      item.append(actions);
+      list.append(item);
+    });
+  }
+
+  function openAddPlayerModal() {
+    $('editModalTitle').textContent = 'Add Player';
+    $('editPlayerId').value = '';
+    $('editName').value = '';
+    $('editFather').value = '';
+    $('editRole').value = 'Batsman';
+    $('editImageFile').value = '';
+    tempImageBase64 = null;
+    $('imagePreview').src = '';
+    $('imagePreview').classList.add('hidden');
+    closeAvailableModal();
+    $('editPlayerModal').classList.remove('hidden');
+    $('editName').focus();
+  }
+  function openEditPlayerModal(id) {
+    const p = playerById(id);
+    if (!p) return;
+    $('editModalTitle').textContent = 'Edit Player';
+    $('editPlayerId').value = p.id;
+    $('editName').value = p.name;
+    $('editFather').value = p.father;
+    $('editRole').value = p.role;
+    $('editImageFile').value = '';
+    tempImageBase64 = p.image || null;
+    
+    if (p.image) {
+      $('imagePreview').src = p.image;
+      $('imagePreview').classList.remove('hidden');
+    } else {
+      $('imagePreview').classList.add('hidden');
+    }
+    
+    closeAvailableModal();
+    $('editPlayerModal').classList.remove('hidden');
+    $('editName').focus();
+  }
+  function savePlayerEdit() {
+    const idVal = $('editPlayerId').value;
+    const name = $('editName').value.trim();
+    const father = $('editFather').value.trim();
+    const role = $('editRole').value;
+    if (!name || !father) { showToast('Enter name and father\'s name.'); return; }
+    if (idVal) {
+      const p = playerById(Number(idVal));
+      if (p) {
+        p.name = name; p.father = father; p.role = role;
+        if (tempImageBase64 !== null) p.image = tempImageBase64;
+        showToast('Player updated!');
+      }
+    } else {
+      const newId = players.length ? Math.max(...players.map(p => p.id)) + 1 : 1;
+      players.push({ id: newId, name, father, role, image: tempImageBase64 || '' });
+      showToast('Player added!');
+    }
+    persistPlayers();
+    renderAll();
+    $('editPlayerModal').classList.add('hidden');
+    openAvailableModal();
+  }
+  function executeDeletePlayer(id) {
+    const idx = players.findIndex(p => p.id === id);
+    if (idx !== -1) {
+      players.splice(idx, 1);
+      persistPlayers();
+      renderAll();
+      showToast('Player deleted.');
+      openAvailableModal();
+    }
+  }
+  function executeAddAllPlayers() {
+    players = JSON.parse(JSON.stringify(window.NPL_PLAYERS || []));
+    persistPlayers();
+    renderAll();
+    showToast('Default players restored!');
+    openAvailableModal();
+  }
+
+  function spinWheel() {
+    if (spinning || selectedTeam) return;
+    const availTeams = availableTeams();
+    if (!availTeams.length) { showToast('All teams picked for this round.'); return; }
+    if (picks.length >= TOTAL_PICKS) { showToast('Draft complete.'); return; }
+    spinning = true; $('spinBtn').disabled = true; clearPlayerSelection();
+    let chosenTeam = availTeams[Math.floor(Math.random() * availTeams.length)];
+    if (forceNext) { chosenTeam = availTeams[0]; forceNext = false; }
+    const teamIndex = TEAMS.indexOf(chosenTeam);
+    const step = Math.PI * 2 / TEAMS.length;
+    const targetAngle = -(teamIndex * step) - (step / 2) + (Math.PI * 2 * 6);
+    const startAngle = angle, startTime = performance.now();
+    function animate(now) {
+      const elapsed = now - startTime, progress = Math.min(1, elapsed / SPIN_MS);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      angle = startAngle + (targetAngle - startAngle) * ease;
+      drawWheel();
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        spinning = false;
+        angle = targetAngle % (Math.PI * 2);
+        selectedTeam = chosenTeam;
+        $('selectionStatus').textContent = `Selected Team: ${chosenTeam}`;
+        showToast(`${chosenTeam} selected! Pick a player before the next spin.`);
+        updatePlayerPanelState();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  function renderAll() {
+    drawWheel();
+    renderTeams();
+    renderHistory();
+    renderCounters();
+    updatePlayerPanelState();
+  }
+
+  $('spinBtn').addEventListener('click', spinWheel);
+  $('testDot').addEventListener('click', () => { forceNext = true; $('testDot').classList.toggle('armed'); });
+  $('playerSearch').addEventListener('input', handleSearchInput);
+  $('confirmPickBtn').addEventListener('click', confirmPick);
+  
+  $('undoBtn').addEventListener('click', () => requestPassword('undo'));
+  $('exportBtn').addEventListener('click', () => requestPassword('export'));
+  $('resetBtn').addEventListener('click', () => requestPassword('reset'));
+  $('addPlayerBtn').addEventListener('click', () => requestPassword('add_player'));
+  $('addAllPlayersBtn').addEventListener('click', () => requestPassword('add_all_players'));
+
+  $('pwSubmitBtn').addEventListener('click', handlePasswordSubmit);
+  $('pwCancelBtn').addEventListener('click', closePasswordModal);
+  $('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') handlePasswordSubmit(); });
+
+  $('editSaveBtn').addEventListener('click', savePlayerEdit);
+  $('editModalClose').addEventListener('click', () => { $('editPlayerModal').classList.add('hidden'); openAvailableModal(); });
+
+  $('editImageFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      tempImageBase64 = event.target.result;
+      $('imagePreview').src = tempImageBase64;
+      $('imagePreview').classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $('backBtn').addEventListener('click', closeSquad);
+  $('availableCount').addEventListener('click', openAvailableModal);
+  $('modalCloseBtn').addEventListener('click', closeAvailableModal);
+  $('modalSearchInput').addEventListener('input', renderModalList);
+  $('availableModal').addEventListener('click', e => { if (e.target === $('availableModal')) closeAvailableModal(); });
+  $('passwordModal').addEventListener('click', e => { if (e.target === $('passwordModal')) closePasswordModal(); });
+  $('editPlayerModal').addEventListener('click', e => { if (e.target === $('editPlayerModal')) { $('editPlayerModal').classList.add('hidden'); openAvailableModal(); } });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-area')) $('suggestions').classList.add('hidden');
+  });
+
+  loadPlayers();
+  loadSaved();
+  renderAll();
+})();
+  </script>
+</body>
+</html>
